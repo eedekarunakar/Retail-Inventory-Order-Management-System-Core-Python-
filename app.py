@@ -9,7 +9,7 @@ st.title("Retail Inventory & Order Management")
 if st.button("Refresh products"):
     pass
 
-products = product_service.list_all_products()  # implement this service wrapper
+products = product_service.list_products()  # implement this service wrapper
 for p in products:
     st.write(f"{p['prod_id']}: {p['name']} — ₹{p['price']} — stock: {p['stock']}")
 
