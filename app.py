@@ -11,7 +11,7 @@ if st.button("Refresh products"):
 
 products = product_service.list_products()  # implement this service wrapper
 for p in products:
-    st.write(f"{p['prod_id']}: {p['name']} — ₹{p['price']} — stock: {p['stock']}")
+    st.write(f"{p['prod_id']}: {p['name']} — ₹{p['price']} — stock: {p['stock']}— categoty: {p['category']}")
 
 # Example: add a product form
 with st.form("add_product"):
@@ -19,9 +19,10 @@ with st.form("add_product"):
     sku = st.text_input("SKU")
     price = st.number_input("Price", min_value=0.0, format="%.2f")
     stock = st.number_input("Stock", min_value=0, step=1)
+    category = st.text_input("Categoty")
     if st.form_submit_button("Add"):
         try:
-            product_service.add_product(name, sku, price, int(stock))
+            product_service.add_product(name, sku, price, int(stock),category)
             st.success("Product added")
         except Exception as e:
             st.error(f"Failed: {e}")
